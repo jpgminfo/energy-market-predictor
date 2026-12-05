@@ -1,5 +1,3 @@
-# scraper/base/fetcher.py
-#
 # Responsibility: fetch data from external sources and stage in Supabase Storage.
 # Returns storage_path strings — callers read from storage, never touch local disk.
 #

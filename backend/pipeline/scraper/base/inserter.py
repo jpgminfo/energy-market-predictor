@@ -1,8 +1,7 @@
-# scraper/base/inserter.py
-#
 # Responsibility: insert or update rows into PostgreSQL.
 # Generic upsert — scrapers pass table name, columns, conflict keys.
 # No scraper-specific SQL lives here.
+
 from psycopg2.extras import execute_values
 from pipeline import setup_logger
 from db.connection import get_connection

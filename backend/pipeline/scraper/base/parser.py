@@ -1,8 +1,5 @@
-# scraper/base/parser.py
-#
 # Responsibility: parse raw text into structured rows.
 # No I/O, no DB, no storage — pure transformation.
-# All functions are stateless and independently testable.
 
 import csv
 from datetime import datetime
