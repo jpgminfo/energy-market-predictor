@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
-from api.routers import prices
+from api.routers import prices, supply_demand
 from pipeline.scheduler.jobs import setup_scheduler
 from contextlib import asynccontextmanager
 
@@ -29,6 +29,7 @@ app.add_middleware(
 )
 
 app.include_router(prices.router)
+app.include_router(supply_demand.router)
 
 @app.get("/health")
 async def health():
