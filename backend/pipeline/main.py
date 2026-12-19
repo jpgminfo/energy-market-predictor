@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
@@ -7,9 +9,15 @@ from contextlib import asynccontextmanager
 
 load_dotenv()
 
+def _parse_origins() -> list[str]:
+    raw = os.getenv("CORS_ORIGINS", "http://localhost:3000")
+    origins = [o.strip() for o in raw.split(",") if o.strip()]
+    return origins or ["http://localhost:3000"]
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    setup_scheduler()
+    if os.getenv("ENABLE_SCHEDULER") == "1":
+        setup_scheduler()
     yield
 
 
@@ -22,7 +30,7 @@ app = FastAPI(
 # Allow Next.js frontend to call this API
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=_parse_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
