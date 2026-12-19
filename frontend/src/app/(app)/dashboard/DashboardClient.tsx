@@ -88,11 +88,11 @@ export default function DashboardClient({ isLoggedIn, userEmail }: Props) {
         })
 
         const history = Object.entries(byDate)
+          .sort(([a], [b]) => a.localeCompare(b))
           .map(([date, prices]) => ({
             date: shortDate(date),
             system_price: Math.round((prices.reduce((a, b) => a + b, 0) / prices.length) * 100) / 100,
           }))
-          .sort((a, b) => a.date.localeCompare(b.date))
 
         setHistoryData(history)
 
