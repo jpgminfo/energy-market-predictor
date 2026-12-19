@@ -125,26 +125,6 @@ export default function DashboardClient({ isLoggedIn, userEmail }: Props) {
 
   return (
     <div style={s.root}>
-      {/* Nav */}
-      <nav style={s.nav}>
-        <span style={s.brand}>Information</span>
-        <div style={s.navRight}>
-          {isLoggedIn ? (
-            <>
-              <span style={s.navEmail}>{userEmail}</span>
-              <form action="/auth/signout" method="post">
-                <button style={s.navBtn}>Sign out</button>
-              </form>
-            </>
-          ) : (
-            <>
-              <a href="/auth/login" style={s.navLink}>Log in</a>
-              <a href="/auth/signup" style={s.navBtnPrimary}>Sign up free</a>
-            </>
-          )}
-        </div>
-      </nav>
-
       {/* Main */}
       <main style={s.main}>
 

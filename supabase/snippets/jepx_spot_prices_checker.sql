@@ -34,7 +34,7 @@ SELECT
     count(1)
 FROM tso_area_supply_demand
 WHERE area_code = 'CHUBU'
-AND EXTRACT(YEAR FROM target_date) = '2024'
+--AND EXTRACT(YEAR FROM target_date) = '2024'
 GROUP BY year, month
 ORDER BY year, month;
 ;
